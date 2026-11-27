@@ -11,7 +11,7 @@ export const metadata: Metadata = {
 export default function GlobalLanding() {
   return (
     <main id="main" className="min-h-dvh">
-      <div className="container-site flex h-16 items-center md:h-[72px]">
+      <div className="container-site flex h-[72px] items-center md:h-[88px]">
         <Wordmark />
       </div>
       <section className="container-site grid gap-10 pt-10 pb-20 md:grid-cols-12 md:items-center md:pt-16">

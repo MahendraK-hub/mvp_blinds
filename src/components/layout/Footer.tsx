@@ -15,7 +15,7 @@ export function Footer({ menu }: { menu: MenuColumn[] }) {
     <footer className="dark-surface bg-night pb-28 text-linen/80 lg:pb-0">
       <div className="container-site grid gap-12 py-16 md:grid-cols-12 md:py-20">
         <div className="md:col-span-4">
-          <Wordmark stacked className="text-linen" />
+          <Wordmark stacked tone="light" />
           <p className="mt-5 max-w-xs text-sm">Made-to-measure window treatments. Free consultation, measure and fitting.</p>
           <a
             href={loc.googleBusinessUrl}

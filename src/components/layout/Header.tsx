@@ -75,9 +75,9 @@ export function Header({ menu }: { menu: MenuColumn[] }) {
         )}
         onMouseLeave={() => setMega(false)}
       >
-        <div className="container-site flex h-16 items-center gap-6 md:h-[72px]">
+        <div className="container-site flex h-[72px] items-center gap-4 md:h-[88px] xl:h-[100px] xl:gap-6">
           <Link href={base} className="shrink-0" aria-label="MVP Window Studio home">
-            <Wordmark />
+            <Wordmark tone={onDark ? "light" : "dark"} />
           </Link>
 
           <nav aria-label="Main" className="hidden flex-1 items-center gap-1 lg:flex">
@@ -87,7 +87,7 @@ export function Header({ menu }: { menu: MenuColumn[] }) {
               aria-controls="mega-menu"
               onClick={() => setMega((m) => !m)}
               onMouseEnter={() => setMega(true)}
-              className="flex h-10 items-center gap-1 rounded-full px-3.5 text-[15px] font-medium hover:bg-black/5"
+              className="flex h-10 items-center gap-1 rounded-full px-2.5 text-[15px] xl:px-3.5 font-medium hover:bg-black/5"
             >
               Products <ChevronDown className={cn("size-4 transition-transform duration-200", mega && "rotate-180")} aria-hidden />
             </button>
@@ -97,7 +97,7 @@ export function Header({ menu }: { menu: MenuColumn[] }) {
                 href={l.href}
                 onMouseEnter={() => setMega(false)}
                 className={cn(
-                  "flex h-10 items-center rounded-full px-3.5 text-[15px] font-medium hover:bg-black/5",
+                  "flex h-10 items-center rounded-full px-2.5 text-[15px] font-medium hover:bg-black/5 xl:px-3.5",
                   isActive(l.href) && (onDark ? "text-brass" : "text-olive"),
                 )}
               >
@@ -110,7 +110,7 @@ export function Header({ menu }: { menu: MenuColumn[] }) {
             <LocationPill className="hidden lg:block" />
             <a
               href={`tel:${contactCity.phone.e164}`}
-              className="hidden size-10 items-center justify-center rounded-full ring-1 ring-sand hover:bg-white/70 lg:flex"
+              className="hidden size-10 items-center justify-center rounded-full ring-1 ring-sand hover:bg-white/70 xl:flex"
               aria-label={`Call ${contactCity.name}: ${contactCity.phone.display}`}
             >
               <Phone className="size-4" aria-hidden />
@@ -177,7 +177,7 @@ export function Header({ menu }: { menu: MenuColumn[] }) {
             transition={{ duration: 0.2 }}
             className="fixed inset-0 z-50 overflow-y-auto bg-linen lg:hidden"
           >
-            <div className="container-site flex h-16 items-center justify-between">
+            <div className="container-site flex h-[72px] items-center justify-between">
               <Wordmark />
               <button type="button" onClick={() => setSheet(false)} className="flex size-11 items-center justify-center" aria-label="Close menu">
                 <X className="size-6" aria-hidden />

@@ -8,7 +8,7 @@ export const metadata: Metadata = { title: "Locations", description: "All MVP Wi
 export default function Locations() {
   return (
     <main id="main" className="min-h-dvh">
-      <div className="container-site flex h-16 items-center md:h-[72px]">
+      <div className="container-site flex h-[72px] items-center md:h-[88px]">
         <Link href="/" aria-label="MVP Window Studio home"><Wordmark /></Link>
       </div>
       <section className="container-site pt-10 pb-24 md:pt-16">
