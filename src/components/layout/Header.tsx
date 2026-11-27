@@ -115,7 +115,7 @@ export function Header({ menu }: { menu: MenuColumn[] }) {
             >
               <Phone className="size-4" aria-hidden />
             </a>
-            <Link href={`${base}/book`} className={buttonClass("primary", "sm", "hidden sm:inline-flex")}>
+            <Link href={`${base}/book`} className={buttonClass("primary", "sm", "hidden lg:inline-flex")}>
               Book free consultation
             </Link>
             <button
