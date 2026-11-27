@@ -38,7 +38,7 @@ export function SectionHeading({
 export function CtaBand({
   base,
   title = "See it in your home. Free.",
-  sub = "A 45-minute visit with samples, a laser measure and an exact quote.",
+  sub = "A 45-minute visit with samples, a laser measure and the best competitive price, in writing.",
   href,
   label = "Book free consultation",
 }: {

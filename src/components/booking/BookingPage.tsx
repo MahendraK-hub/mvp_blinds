@@ -2,6 +2,7 @@ import { Suspense } from "react";
 import { Check } from "lucide-react";
 import { Accordion } from "@/components/ui/Accordion";
 import { Media } from "@/components/ui/Media";
+import { PricePromise } from "@/components/ui/PricePromise";
 import { getLocations } from "@/lib/content";
 import { bookingFaq, expectations } from "@/lib/content/site";
 import type { Country } from "@/lib/content/types";
@@ -13,7 +14,8 @@ export function BookingPage({ country, presetCityId }: { country: Country; prese
     <section className="container-site pt-24 pb-32 md:pt-32 md:pb-24">
       <div className="grid gap-12 lg:grid-cols-12 lg:gap-16">
         <div className="lg:col-span-7">
-          <p className="mb-6 text-sm font-medium tracking-wide text-olive uppercase">Free consultation</p>
+          <p className="mb-3 text-sm font-medium tracking-wide text-olive uppercase">Free consultation</p>
+          <PricePromise className="mb-6" />
           <Suspense fallback={<div className="h-[520px] animate-pulse rounded-[1.75rem] bg-paper/60" />}>
             <BookingWizard country={country} cities={cities} presetCityId={presetCityId} />
           </Suspense>

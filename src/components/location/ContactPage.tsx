@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { CalendarCheck, MapPin, Package } from "lucide-react";
 import { Media } from "@/components/ui/Media";
+import { PricePromise } from "@/components/ui/PricePromise";
 import { Reveal } from "@/components/ui/Reveal";
 import type { Country, Location } from "@/lib/content/types";
 import { ContactCard, PostcodeCheck } from "./CityParts";
@@ -24,6 +25,7 @@ export function ContactPage({ location, country }: { location: Location; country
         <Reveal>
           <h1 className="text-h1">Talk to MVP {location.name}</h1>
           <p className="mt-3 text-lg text-stone">We reply within one working day — usually much sooner.</p>
+          <PricePromise className="mt-4" />
         </Reveal>
         <div className="mt-10 grid gap-10 lg:grid-cols-12">
           <Reveal className="lg:col-span-7">

@@ -4,6 +4,7 @@ import { ArrowUpRight, BatteryFull, PlugZap } from "lucide-react";
 import { MotorizedStory } from "@/components/home/MotorizedStory";
 import { ButtonLink } from "@/components/ui/Button";
 import { Media } from "@/components/ui/Media";
+import { PricePromise } from "@/components/ui/PricePromise";
 import { Reveal } from "@/components/ui/Reveal";
 import { CtaBand, FaqSection, SectionHeading } from "@/components/ui/Sections";
 import { getMotorizable, motorized } from "@/lib/content";
@@ -37,6 +38,7 @@ export default async function Motorized({ params }: PageProps<"/[cc]/motorized">
             <p className="mb-4 text-sm font-medium tracking-wide text-brass uppercase">Motorized</p>
             <h1 className="text-display max-w-[10ch]">{motorized.tagline}</h1>
             <p className="mt-5 max-w-md text-lg text-linen/75">Whisper-quiet motors for shades, blinds and curtain tracks.</p>
+            <PricePromise tone="onDark" className="mt-4 max-w-md" />
             <ButtonLink href={demo} variant="light" size="lg" className="mt-8">Book a smart home demo</ButtonLink>
           </Reveal>
         </div>

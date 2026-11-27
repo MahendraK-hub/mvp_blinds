@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { ButtonLink } from "@/components/ui/Button";
 import { Media, ResponsiveMedia } from "@/components/ui/Media";
+import { PricePromise } from "@/components/ui/PricePromise";
 import { Reveal } from "@/components/ui/Reveal";
 import { SectionHeading } from "@/components/ui/Sections";
 import { swatchSets } from "@/lib/content/catalog";
@@ -30,6 +31,7 @@ export function PageHero({
         {eyebrow && <p className="mb-4 text-sm font-medium tracking-wide text-olive uppercase">{eyebrow}</p>}
         <h1 className="text-h1">{title}</h1>
         <p className="mt-4 max-w-xl text-lg text-stone">{sub}</p>
+        <PricePromise className="mt-4" />
         <div className="mt-7 flex flex-wrap gap-3">
           <ButtonLink href={cta.href} size="lg">{cta.label}</ButtonLink>
           {secondary && <ButtonLink href={secondary.href} variant="secondary" size="lg">{secondary.label}</ButtonLink>}
@@ -89,6 +91,7 @@ export function CompareTable({ products, country }: { products: Product[]; count
             </tr>
           </tbody>
         </table>
+        <p className="border-t border-sand px-5 py-4 text-sm text-stone">Budget guides only. We promise the best competitive price on your exact quote.</p>
       </Reveal>
     </section>
   );

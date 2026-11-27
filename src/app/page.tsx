@@ -17,7 +17,7 @@ export default function GlobalLanding() {
       <section className="container-site grid gap-10 pt-10 pb-20 md:grid-cols-12 md:items-center md:pt-16">
         <div className="md:col-span-6">
           <h1 className="text-display max-w-[11ch]">Beautiful light, made to measure.</h1>
-          <p className="mt-5 max-w-md text-lg text-stone">Choose your city to see local prices, products and a free consultation near you.</p>
+          <p className="mt-5 max-w-md text-lg text-stone">Choose your city to see local products and a free consultation near you. We promise the best competitive price available for your windows.</p>
         </div>
         <Media slot="home/hero" className="aspect-[4/3] rounded-[1.75rem] md:col-span-6" priority />
       </section>

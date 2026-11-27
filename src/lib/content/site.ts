@@ -28,14 +28,22 @@ export const steps = [
   { id: "install", title: "Fitted for you", body: "Installed, tested and tidied away in a day.", slot: "how/install" },
 ];
 
+/** The price promise, written once so every page says the same thing. */
+export const pricePromise = {
+  title: "Best competitive price",
+  line: "We promise the best competitive price available for your windows.",
+  detail: "Quoted in writing at your visit. Find the same product for less and we’ll beat it.",
+};
+
 export const promises = [
-  { id: "price", title: "Price-beat promise", body: "Found it cheaper? We’ll beat it." },
+  { id: "price", title: pricePromise.title, body: pricePromise.detail },
   { id: "warranty", title: "Up to 10-year warranty", body: "Parts and fitting, in writing." },
   { id: "samples", title: "Free samples", body: "We bring them to you." },
   { id: "on-time", title: "On-time install", body: "Or your fitting is free." },
 ] as const;
 
 export const homeFaq: Faq[] = [
+  { q: "Do you promise the best price?", a: `${pricePromise.line} ${pricePromise.detail}` },
   { q: "Is the consultation really free?", a: "Yes. The visit, measure and quote are free, with no obligation to buy." },
   { q: "How long does it take?", a: "The visit takes about 45 minutes. Most orders are fitted 2–3 weeks later (shutters 6–8 weeks)." },
   { q: "Do you bring samples?", a: "Yes — fabrics, finishes and working samples so you can see them in your own light." },
@@ -52,12 +60,13 @@ export const bookingFaq: Faq[] = [
 export const expectations = [
   "45-minute visit at your home",
   "Samples brought to you",
+  "Best competitive price, in writing",
   "Exact quote, no obligation",
 ];
 
 export const values = [
   { title: "Made to measure", body: "Every piece is built for one window — yours." },
-  { title: "Honest advice", body: "We’ll tell you when the cheaper option is the right one." },
+  { title: "Best competitive price", body: "We promise the best price available for your windows — and we’ll say when a simpler option is the better one." },
   { title: "Tidy installs", body: "Dust sheets down, packaging gone, everything tested." },
   { title: "Here after", body: "A local team that answers the phone years later." },
 ];

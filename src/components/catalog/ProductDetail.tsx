@@ -7,6 +7,7 @@ import { Check, Package } from "lucide-react";
 import { Media } from "@/components/ui/Media";
 import { buttonClass } from "@/components/ui/Button";
 import { Accordion } from "@/components/ui/Accordion";
+import { PricePromise } from "@/components/ui/PricePromise";
 import type { Country, LightControl, Operation, Product, Swatch } from "@/lib/content/types";
 import { budgetLabel, formatSize } from "@/lib/location";
 import { cn } from "@/lib/cn";
@@ -174,7 +175,8 @@ export function ProductDetail({ product, swatches, country }: { product: Product
             )}
           </div>
 
-          <div className="mt-9 flex flex-col gap-3 sm:flex-row">
+          <PricePromise className="mt-8" />
+          <div className="mt-5 flex flex-col gap-3 sm:flex-row">
             <Link href={bookHref} className={buttonClass("primary", "lg", "flex-1")}>Book free consultation</Link>
             <button type="button" onClick={toggleSample} className={buttonClass("secondary", "lg", "flex-1")} aria-pressed={inBox}>
               {inBox ? <Check className="size-4" aria-hidden /> : <Package className="size-4" aria-hidden />}

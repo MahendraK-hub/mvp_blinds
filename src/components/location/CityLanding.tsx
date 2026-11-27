@@ -2,6 +2,7 @@ import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { ButtonLink } from "@/components/ui/Button";
 import { Media, ResponsiveMedia } from "@/components/ui/Media";
+import { PricePromise } from "@/components/ui/PricePromise";
 import { Reveal } from "@/components/ui/Reveal";
 import { CtaBand, FaqSection, GalleryStrip, ReviewsSection, SectionHeading } from "@/components/ui/Sections";
 import { categories, motorized } from "@/lib/content/catalog";
@@ -55,6 +56,7 @@ export function CityLanding({ location, country }: { location: Location; country
             <p className="mb-4 text-sm font-medium tracking-wide text-olive uppercase">MVP {location.name}</p>
             <h1 className="text-h1 max-w-[16ch]">Blinds, Shades &amp; Shutters in {location.name}</h1>
             <p className="mt-4 max-w-xl text-lg text-stone">{location.intro}</p>
+            <PricePromise className="mt-4" />
             <ButtonLink href={book} size="lg" className="mt-7">Book free consultation</ButtonLink>
           </Reveal>
           <Reveal delay={0.08} className="md:col-span-5">
