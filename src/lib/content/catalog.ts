@@ -1,0 +1,273 @@
+import type { Category, Product, Swatch, SwatchSetKey } from "./types";
+
+export const categories: Category[] = [
+  {
+    slug: "blinds",
+    name: "Blinds",
+    short: "Slats you tilt for exact light.",
+    tagline: "Tilt for light. Close for privacy.",
+    heroSlot: "categories/blinds-hero",
+    heroMobileSlot: "categories/blinds-hero-mobile",
+    cardSlot: "categories/blinds-card",
+    faq: [
+      { q: "Wood or faux wood?", a: "Real wood is lighter and warmer. Faux wood shrugs off steam, so it suits kitchens and bathrooms." },
+      { q: "Are cordless blinds child-safe?", a: "Yes. Cordless and motorized options have no dangling cords at all." },
+      { q: "Can blinds fit inside the window frame?", a: "Usually. We check frame depth at your free visit and advise inside or outside mount." },
+      { q: "How long until they’re fitted?", a: "Most blinds are made and installed within 2–3 weeks of measuring." },
+    ],
+  },
+  {
+    slug: "shades",
+    name: "Shades",
+    short: "Soft fabric, clean lines.",
+    tagline: "Soft light, clean lines.",
+    heroSlot: "categories/shades-hero",
+    heroMobileSlot: "categories/shades-hero-mobile",
+    cardSlot: "categories/shades-card",
+    faq: [
+      { q: "Which shade is best for sleep?", a: "Blackout roller or blackout honeycomb, mounted outside the frame to stop light leaking at the edges." },
+      { q: "Do honeycomb shades really save energy?", a: "Yes. The cells trap air, which keeps rooms cooler in summer and warmer in winter." },
+      { q: "Can I layer a sheer with a blackout?", a: "Yes — a dual roller gives you both on one bracket." },
+      { q: "Can shades be motorized later?", a: "Most can. Ask about motor-ready brackets at your visit." },
+    ],
+  },
+  {
+    slug: "shutters",
+    name: "Shutters",
+    short: "Built-in style that lasts.",
+    tagline: "Built in. Built to last.",
+    heroSlot: "categories/shutters-hero",
+    heroMobileSlot: "categories/shutters-hero-mobile",
+    cardSlot: "categories/shutters-card",
+    faq: [
+      { q: "Do shutters suit bay windows?", a: "Perfectly. Each panel is made for its own angle, so bays look seamless." },
+      { q: "Which shutters are best for bathrooms?", a: "Polycore or vinyl. They’re waterproof and won’t warp." },
+      { q: "Do shutters add value to a home?", a: "They’re a fixture buyers notice, and they often stay with the house." },
+      { q: "How long do shutters take?", a: "Around 6–8 weeks, as every panel is made to measure." },
+    ],
+  },
+  {
+    slug: "curtains",
+    name: "Curtains & Drapes",
+    short: "Layered, soft, made to fit.",
+    tagline: "Soft folds, made to fit.",
+    heroSlot: "categories/curtains-hero",
+    heroMobileSlot: "categories/curtains-hero-mobile",
+    cardSlot: "categories/curtains-card",
+    faq: [
+      { q: "Which heading style should I choose?", a: "Wave is modern and even, pinch pleat is classic and tailored, eyelet is relaxed. We bring samples of each." },
+      { q: "Rods or tracks?", a: "Rods are a design feature. Tracks are discreet, glide better and can be motorized." },
+      { q: "Can curtains be fully blackout?", a: "Yes, with a blackout lining and a ceiling-fixed track to close the gaps." },
+      { q: "Do you install the hardware too?", a: "Always. Measuring, making and fitting are all included." },
+    ],
+  },
+];
+
+export const motorized = {
+  name: "Motorized",
+  short: "One tap. Every window.",
+  tagline: "One tap. Every window.",
+  heroSlot: "motorized/hero",
+  cardSlot: "categories/motorized-card",
+  cardWideSlot: "categories/motorized-card-wide",
+  faq: [
+    { q: "Battery or hardwired?", a: "Battery motors need no electrician and last 6–12 months per charge. Hardwired is ideal for new builds and renovations." },
+    { q: "Does it work with my smart home?", a: "Yes — Alexa, Google Home and Apple Home, plus schedules in the app." },
+    { q: "Can I motorize what I already have?", a: "Sometimes. We check your existing blinds and tracks at the visit." },
+    { q: "What if the power goes out?", a: "Battery motors keep working. Hardwired systems can add a battery backup." },
+  ],
+};
+
+export const swatchSets: Record<SwatchSetKey, Swatch[]> = {
+  fabric: [
+    { id: "ivory", name: "Ivory", hex: "#F2ECE1" },
+    { id: "linen", name: "Linen", hex: "#E4D9C6" },
+    { id: "oat", name: "Oat", hex: "#CFC0A5" },
+    { id: "stone", name: "Stone", hex: "#AFA699" },
+    { id: "sage", name: "Sage", hex: "#9DA88C" },
+    { id: "olive", name: "Olive", hex: "#5F6A4C" },
+    { id: "clay", name: "Clay", hex: "#B5795D" },
+    { id: "charcoal", name: "Charcoal", hex: "#3C3B38" },
+  ],
+  wood: [
+    { id: "white", name: "Chalk white", hex: "#F1EEE8" },
+    { id: "oak", name: "Natural oak", hex: "#C59E74" },
+    { id: "honey", name: "Honey", hex: "#A87743" },
+    { id: "walnut", name: "Walnut", hex: "#6E4B31" },
+    { id: "espresso", name: "Espresso", hex: "#3B2A20" },
+  ],
+  painted: [
+    { id: "pure-white", name: "Pure white", hex: "#FAFAF6" },
+    { id: "silk", name: "Silk", hex: "#EFE9DE" },
+    { id: "pearl", name: "Pearl", hex: "#E2DCD1" },
+    { id: "dove", name: "Dove grey", hex: "#C9C4BB" },
+    { id: "graphite", name: "Graphite", hex: "#4A4946" },
+  ],
+};
+
+const f = (title: string, body: string) => ({ title, body });
+
+export const products: Product[] = [
+  // Blinds
+  {
+    slug: "wood", category: "blinds", name: "Wood blinds",
+    pitch: "Real basswood slats that warm up any room.",
+    tags: ["Natural wood", "Tilt control"], light: ["adjustable"], operations: ["corded", "cordless", "motorized"],
+    rooms: ["living", "bedroom", "office"], material: "Basswood", budget: 3,
+    compare: { light: 4, privacy: 4, insulation: 3, moisture: 1 }, maxSizeMm: { width: 2400, height: 2400 }, warrantyYears: 5,
+    features: [f("Precise tilt", "Angle the slats to bounce light up and keep views out."), f("Real grain", "Every slat is solid, sustainably sourced basswood."), f("Hidden cords", "Cordless lift for a clean, child-safe finish.")],
+    care: "Dust with a soft cloth. Avoid water.", swatchSet: "wood", mounts: ["inside", "outside"],
+  },
+  {
+    slug: "faux-wood", category: "blinds", name: "Faux wood blinds",
+    pitch: "The look of wood that’s happy in kitchens and baths.",
+    tags: ["Moisture-proof", "Easy clean"], light: ["adjustable"], operations: ["corded", "cordless", "motorized"],
+    rooms: ["kitchen", "bathroom", "living", "nursery"], material: "PVC composite", budget: 2,
+    compare: { light: 4, privacy: 4, insulation: 3, moisture: 5 }, maxSizeMm: { width: 2400, height: 2400 }, warrantyYears: 5,
+    features: [f("Won’t warp", "Steam, splashes and sun don’t bother it."), f("Wipe clean", "A damp cloth is all it needs."), f("Wood-look finish", "Painted and grained finishes that read as real wood.")],
+    care: "Wipe with a damp cloth.", swatchSet: "painted", mounts: ["inside", "outside"],
+  },
+  {
+    slug: "aluminium", category: "blinds", name: "Aluminium blinds",
+    pitch: "Slim, light and crisp for modern spaces.",
+    tags: ["Slimline", "Budget-friendly"], light: ["adjustable"], operations: ["corded", "wand"],
+    rooms: ["kitchen", "bathroom", "office"], material: "Aluminium", budget: 1,
+    compare: { light: 3, privacy: 3, insulation: 2, moisture: 5 }, maxSizeMm: { width: 2400, height: 2500 }, warrantyYears: 3,
+    features: [f("Slim 25mm slats", "Minimal stack when raised."), f("Moisture-proof", "Ideal for wet rooms."), f("Many finishes", "Matte, metallic and bold colours.")],
+    care: "Wipe with a damp cloth.", swatchSet: "painted", mounts: ["inside", "outside"],
+  },
+  {
+    slug: "vertical", category: "blinds", name: "Vertical blinds",
+    pitch: "Easy control for wide windows and sliding doors.",
+    tags: ["Wide windows", "Sliding doors"], light: ["adjustable", "blackout"], operations: ["wand", "corded", "motorized"],
+    rooms: ["living", "office"], material: "Fabric or PVC vanes", budget: 1,
+    compare: { light: 4, privacy: 3, insulation: 2, moisture: 3 }, maxSizeMm: { width: 5000, height: 3000 }, warrantyYears: 3,
+    features: [f("Walk-through", "Vanes part easily for patio doors."), f("Big spans", "Up to 5m on a single track."), f("Fabric or PVC", "Soft or wipe-clean vanes.")],
+    care: "Vacuum fabric vanes; wipe PVC.", swatchSet: "fabric", mounts: ["inside", "outside"],
+  },
+  // Shades
+  {
+    slug: "roller", category: "shades", name: "Roller shades",
+    pitch: "A clean sheet of fabric that rolls away to nothing.",
+    tags: ["Minimal", "Blackout option"], light: ["sheer", "filtering", "blackout"], operations: ["corded", "cordless", "motorized"],
+    rooms: ["living", "bedroom", "kitchen", "office", "nursery"], material: "Woven fabric", budget: 1,
+    compare: { light: 4, privacy: 4, insulation: 3, moisture: 3 }, maxSizeMm: { width: 3000, height: 3000 }, warrantyYears: 5,
+    features: [f("Three opacities", "Sheer, light filtering or full blackout."), f("Dual option", "Sheer and blackout on one bracket."), f("Motor-ready", "Add a quiet motor any time.")],
+    care: "Vacuum gently or spot clean.", swatchSet: "fabric", mounts: ["inside", "outside"],
+  },
+  {
+    slug: "zebra", category: "shades", name: "Zebra shades",
+    pitch: "Alternating bands slide to open the view or close it.",
+    tags: ["Day & night", "Modern"], light: ["filtering", "adjustable"], operations: ["corded", "cordless", "motorized"],
+    rooms: ["living", "bedroom", "office"], material: "Dual-layer fabric", budget: 2,
+    compare: { light: 5, privacy: 4, insulation: 2, moisture: 2 }, maxSizeMm: { width: 2800, height: 2800 }, warrantyYears: 5,
+    features: [f("Two in one", "Sheer and solid bands in one shade."), f("Fine control", "Shift the bands for exactly the light you want."), f("Neat cassette", "A slim headrail hides the roll.")],
+    care: "Vacuum gently with a brush head.", swatchSet: "fabric", mounts: ["inside", "outside"],
+  },
+  {
+    slug: "honeycomb", category: "shades", name: "Honeycomb shades",
+    pitch: "Insulating cells keep rooms calm, quiet and comfortable.",
+    tags: ["Energy saving", "Cordless"], light: ["filtering", "blackout"], operations: ["cordless", "motorized"],
+    rooms: ["bedroom", "nursery", "living"], material: "Cellular fabric", budget: 2,
+    compare: { light: 3, privacy: 4, insulation: 5, moisture: 2 }, maxSizeMm: { width: 2400, height: 2400 }, warrantyYears: 5,
+    features: [f("Insulating cells", "Trapped air cuts heat gain and loss."), f("Quieter rooms", "Softens street noise."), f("Top-down, bottom-up", "Privacy below, daylight above.")],
+    care: "Dust or use a hairdryer on cool.", swatchSet: "fabric", mounts: ["inside", "outside"],
+  },
+  {
+    slug: "roman", category: "shades", name: "Roman shades",
+    pitch: "Soft, tailored folds in fabrics you’ll love touching.",
+    tags: ["Tailored", "Lined"], light: ["filtering", "blackout"], operations: ["corded", "cordless", "motorized"],
+    rooms: ["living", "bedroom", "nursery"], material: "Linen, cotton or blends", budget: 3,
+    compare: { light: 3, privacy: 4, insulation: 4, moisture: 1 }, maxSizeMm: { width: 2400, height: 2600 }, warrantyYears: 3,
+    features: [f("Hand-finished", "Folds are pressed and stitched to sit evenly."), f("Lining choice", "Standard, thermal or blackout."), f("Designer fabrics", "Linen, weaves and prints.")],
+    care: "Dry clean or spot clean.", swatchSet: "fabric", mounts: ["inside", "outside"],
+  },
+  {
+    slug: "solar", category: "shades", name: "Solar shades",
+    pitch: "Cut glare and heat while keeping your view.",
+    tags: ["UV protection", "Keeps the view"], light: ["sheer", "filtering"], operations: ["cordless", "motorized"],
+    rooms: ["living", "office", "kitchen"], material: "Screen mesh", budget: 2,
+    compare: { light: 3, privacy: 2, insulation: 3, moisture: 4 }, maxSizeMm: { width: 3000, height: 3000 }, warrantyYears: 5,
+    features: [f("Blocks up to 95% UV", "Protects floors and furniture."), f("See out", "Daytime views stay clear."), f("Glare control", "Screens stay readable.")],
+    care: "Wipe with a damp cloth.", swatchSet: "fabric", mounts: ["inside", "outside"],
+  },
+  {
+    slug: "sheer", category: "shades", name: "Sheer shades",
+    pitch: "Floating fabric vanes that turn sunlight into a glow.",
+    tags: ["Soft glow", "Premium"], light: ["sheer", "adjustable"], operations: ["cordless", "motorized"],
+    rooms: ["living", "bedroom"], material: "Sheer fabric with soft vanes", budget: 3,
+    compare: { light: 5, privacy: 3, insulation: 2, moisture: 1 }, maxSizeMm: { width: 2700, height: 2700 }, warrantyYears: 5,
+    features: [f("Diffused light", "Even, glare-free light all day."), f("Tilting vanes", "Open for view, close for privacy."), f("Whisper-quiet", "Smooth cordless or motorized lift.")],
+    care: "Dust gently; spot clean only.", swatchSet: "fabric", mounts: ["inside", "outside"],
+  },
+  // Shutters
+  {
+    slug: "wood", category: "shutters", name: "Wood shutters",
+    pitch: "Classic hardwood plantation shutters, painted or stained.",
+    tags: ["Hardwood", "Timeless"], light: ["adjustable"], operations: ["corded", "wand"],
+    rooms: ["living", "bedroom", "office"], material: "Hardwood", budget: 3,
+    compare: { light: 5, privacy: 5, insulation: 4, moisture: 1 }, maxSizeMm: { width: 1000, height: 2500 }, warrantyYears: 10,
+    features: [f("Made per window", "Every frame is built to your exact sizes."), f("Hidden tilt rod", "Clean lines with no front rod."), f("Lasts decades", "Solid timber, joinery-grade finish.")],
+    care: "Dust with a soft cloth.", swatchSet: "wood", mounts: ["inside", "outside"],
+  },
+  {
+    slug: "vinyl", category: "shutters", name: "Vinyl shutters",
+    pitch: "Clean white shutters at a friendly price.",
+    tags: ["Waterproof", "Value"], light: ["adjustable"], operations: ["wand"],
+    rooms: ["bathroom", "kitchen", "nursery"], material: "Vinyl", budget: 1,
+    compare: { light: 4, privacy: 5, insulation: 3, moisture: 5 }, maxSizeMm: { width: 900, height: 2200 }, warrantyYears: 5,
+    features: [f("100% waterproof", "Made for wet rooms."), f("Bright white", "Won’t yellow in the sun."), f("Easy clean", "Wipe and go.")],
+    care: "Wipe with a damp cloth.", swatchSet: "painted", mounts: ["inside", "outside"],
+  },
+  {
+    slug: "polycore", category: "shutters", name: "Polycore shutters",
+    pitch: "The strength of composite with the look of painted wood.",
+    tags: ["Won’t warp", "Bathroom-safe"], light: ["adjustable"], operations: ["wand"],
+    rooms: ["bathroom", "kitchen", "living", "bedroom"], material: "Polymer core, painted", budget: 2,
+    compare: { light: 5, privacy: 5, insulation: 5, moisture: 5 }, maxSizeMm: { width: 1000, height: 2500 }, warrantyYears: 10,
+    features: [f("Heavy-duty", "Solid polymer core won’t crack, chip or warp."), f("Insulating", "Denser than wood for better insulation."), f("Any room", "Steam and sun are no problem.")],
+    care: "Wipe with a damp cloth.", swatchSet: "painted", mounts: ["inside", "outside"],
+  },
+  // Curtains & drapes
+  {
+    slug: "sheer", category: "curtains", name: "Sheer curtains",
+    pitch: "Airy voiles that soften light and keep daytime privacy.",
+    tags: ["Airy", "Daytime privacy"], light: ["sheer"], operations: ["corded", "motorized"],
+    rooms: ["living", "bedroom"], material: "Voile, linen-look sheer", budget: 1,
+    compare: { light: 2, privacy: 2, insulation: 1, moisture: 2 }, maxSizeMm: { width: 6000, height: 3500 }, warrantyYears: 2,
+    features: [f("Soft daylight", "Takes the edge off strong sun."), f("Layer-ready", "Pairs with blackout rollers or drapes."), f("Floor-to-ceiling", "Made to any drop.")],
+    care: "Machine wash cold, hang to dry.", swatchSet: "fabric", mounts: ["inside", "outside"],
+  },
+  {
+    slug: "blackout", category: "curtains", name: "Blackout drapes",
+    pitch: "Heavy, lined drapes for deep sleep and quiet rooms.",
+    tags: ["Blackout", "Thermal"], light: ["blackout"], operations: ["corded", "motorized"],
+    rooms: ["bedroom", "nursery", "living"], material: "Lined woven fabric", budget: 2,
+    compare: { light: 2, privacy: 5, insulation: 5, moisture: 1 }, maxSizeMm: { width: 6000, height: 3500 }, warrantyYears: 2,
+    features: [f("True blackout", "Triple-weave lining blocks light."), f("Thermal", "Keeps heat in or out."), f("Sound-softening", "Noticeably calmer rooms.")],
+    care: "Dry clean recommended.", swatchSet: "fabric", mounts: ["outside"],
+  },
+  {
+    slug: "linen", category: "curtains", name: "Linen curtains",
+    pitch: "Relaxed natural linen with a beautiful soft drape.",
+    tags: ["Natural fibre", "Light filtering"], light: ["filtering"], operations: ["corded", "motorized"],
+    rooms: ["living", "bedroom", "office"], material: "Pure or blended linen", budget: 3,
+    compare: { light: 3, privacy: 3, insulation: 3, moisture: 1 }, maxSizeMm: { width: 6000, height: 3500 }, warrantyYears: 2,
+    features: [f("Natural texture", "Linen that gets better with age."), f("Lining options", "Unlined, interlined or blackout."), f("Hand-finished", "Weighted hems for a perfect fall.")],
+    care: "Dry clean or gentle hand wash.", swatchSet: "fabric", mounts: ["outside"],
+  },
+];
+
+export const curtainHeadings = [
+  { id: "pinch-pleat", name: "Pinch pleat", body: "Tailored triple folds. Classic and formal." },
+  { id: "wave", name: "Wave", body: "Even, rippling folds. Modern and calm." },
+  { id: "eyelet", name: "Eyelet", body: "Rings through the fabric. Relaxed and easy." },
+  { id: "ripplefold", name: "Ripplefold", body: "Deep, uniform S-folds on a track. Hotel-sleek." },
+] as const;
+
+export const curtainHardware = [
+  { id: "rods", name: "Rods", body: "A visible design feature in metal or wood." },
+  { id: "tracks", name: "Tracks", body: "Discreet, ceiling or wall fixed, smooth glide." },
+  { id: "manual", name: "Manual", body: "Draw by hand or with a slim wand." },
+  { id: "motorized", name: "Motorized", body: "Silent tracks that open on a schedule." },
+] as const;
