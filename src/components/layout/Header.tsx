@@ -98,7 +98,7 @@ export function Header({ menu }: { menu: MenuColumn[] }) {
                 onMouseEnter={() => setMega(false)}
                 className={cn(
                   "flex h-10 items-center rounded-full px-3.5 text-[15px] font-medium hover:bg-black/5",
-                  isActive(l.href) && "text-olive",
+                  isActive(l.href) && (onDark ? "text-brass" : "text-olive"),
                 )}
               >
                 {l.name}
@@ -115,7 +115,7 @@ export function Header({ menu }: { menu: MenuColumn[] }) {
             >
               <Phone className="size-4" aria-hidden />
             </a>
-            <Link href={`${base}/book`} className={buttonClass("primary", "sm", "hidden lg:inline-flex")}>
+            <Link href={`${base}/book`} className={buttonClass("primary", "sm", "max-lg:hidden")}>
               Book free consultation
             </Link>
             <button

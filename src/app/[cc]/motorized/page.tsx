@@ -10,6 +10,9 @@ import { getMotorizable, motorized } from "@/lib/content";
 import { smartPlatforms } from "@/lib/content/site";
 import type { CountryCode } from "@/lib/content/types";
 
+/** Prerendered per URL; see the note in the [cc] layout. */
+export const instant = false;
+
 export const metadata: Metadata = {
   title: "Motorized & smart blinds, shades and curtains",
   description: "Quiet motors, app and voice control, and schedules for every window.",

@@ -6,6 +6,12 @@ import { LocationProvider } from "@/components/location/LocationProvider";
 import { allLocations, getCategories, getCountries, getCountry, getMotorizable, getProducts } from "@/lib/content";
 import type { CountryCode } from "@/lib/content/types";
 
+/**
+ * Every country/category/product/city URL is prerendered from generateStaticParams,
+ * so navigations wait on a static payload rather than streaming a URL-agnostic shell.
+ */
+export const instant = false;
+
 export function generateStaticParams() {
   return getCountries().map((c) => ({ cc: c.code }));
 }

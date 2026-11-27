@@ -80,7 +80,7 @@ export function Media({ slot, alt = "", className, sizes = "100vw", priority, ti
   }
 
   return (
-    <div className={cn("relative overflow-hidden", className)}>
+    <div className={cn(!/\b(absolute|fixed)\b/.test(className ?? "") && "relative", "overflow-hidden", className)}>
       {inner}
       {tint && (
         <div

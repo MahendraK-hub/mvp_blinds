@@ -8,6 +8,9 @@ import { CtaBand, GalleryStrip } from "@/components/ui/Sections";
 import { getCountries, getCountry, getLocation, getLocations, getProduct, getProducts, getProjects, swatchSets } from "@/lib/content";
 import type { CountryCode } from "@/lib/content/types";
 
+/** Prerendered per URL; see the note in the [cc] layout. */
+export const instant = false;
+
 const CITY_PAGES = ["contact", "book"] as const;
 
 export function generateStaticParams() {

@@ -9,6 +9,9 @@ import { CtaBand, FaqSection, GalleryStrip, SectionHeading } from "@/components/
 import { getCategories, getCategory, getCountries, getCountry, getLocation, getLocations, getProducts, getProjects } from "@/lib/content";
 import type { CountryCode } from "@/lib/content/types";
 
+/** Prerendered per URL; see the note in the [cc] layout. */
+export const instant = false;
+
 export function generateStaticParams() {
   return getCountries().flatMap((c) => [
     ...getCategories().map((cat) => ({ cc: c.code, slug: cat.slug })),

@@ -2,6 +2,9 @@ import type { Metadata } from "next";
 import { Suspense } from "react";
 import { ThanksContent } from "@/components/booking/ThanksContent";
 
+/** Prerendered per URL; see the note in the [cc] layout. */
+export const instant = false;
+
 export const metadata: Metadata = { title: "You’re booked", robots: { index: false } };
 
 export default function Thanks() {

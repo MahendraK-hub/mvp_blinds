@@ -5,6 +5,9 @@ import { Reveal } from "@/components/ui/Reveal";
 import { CtaBand } from "@/components/ui/Sections";
 import { allLocations, getProjects } from "@/lib/content";
 
+/** Prerendered per URL; see the note in the [cc] layout. */
+export const instant = false;
+
 export const metadata: Metadata = { title: "Gallery — real homes", description: "Blinds, shades, shutters and curtains we’ve fitted in real homes." };
 
 export default async function Gallery({ params }: PageProps<"/[cc]/gallery">) {

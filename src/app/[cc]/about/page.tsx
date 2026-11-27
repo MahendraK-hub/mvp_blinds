@@ -7,6 +7,9 @@ import { CtaBand, HowItWorks, SectionHeading } from "@/components/ui/Sections";
 import { getTeam } from "@/lib/content";
 import { stats, values } from "@/lib/content/site";
 
+/** Prerendered per URL; see the note in the [cc] layout. */
+export const instant = false;
+
 export const metadata: Metadata = { title: "About us", description: "A design-led window studio that measures, makes and fits." };
 
 export default async function About({ params }: PageProps<"/[cc]/about">) {

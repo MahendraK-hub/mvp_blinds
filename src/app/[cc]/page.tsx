@@ -6,6 +6,9 @@ import { CtaBand, FaqSection, GalleryStrip, HowItWorks, ReviewsSection } from "@
 import { getCountry, getLocations, getProjects, getReviewsForCountry } from "@/lib/content";
 import { homeFaq } from "@/lib/content/site";
 
+/** Prerendered per URL; see the note in the [cc] layout. */
+export const instant = false;
+
 export async function generateMetadata({ params }: PageProps<"/[cc]">): Promise<Metadata> {
   const { cc } = await params;
   const country = getCountry(cc);
