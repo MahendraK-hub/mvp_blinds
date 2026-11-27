@@ -1,36 +1,31 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# MVP Window Studio
 
-## Getting Started
+Lead-gen website for MVP Window Studio (blinds, shades, shutters, curtains, motorized). Built with Next.js 16 (App Router, Cache Components), TypeScript, Tailwind CSS 4 and Framer Motion.
 
-First, run the development server:
+## Run
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev        # http://localhost:3000
+npm run build && npm start
+npm run lint
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Where things live
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+- `src/lib/content/` — all content (countries, cities, products, reviews, gallery). Pages only import from `src/lib/content/index.ts`, so a CMS (e.g. Sanity) can replace the local files without touching components.
+- `src/lib/content/assets.ts` — every image/video slot. See `ASSET-SLOTS.md` (regenerate with `npm run assets:doc`).
+- `public/media/` — drop real assets here using the filenames in `ASSET-SLOTS.md`; restart dev or rebuild and placeholders are replaced.
+- `src/proxy.ts` — `/` redirects to the saved location (`mvp_loc` cookie) or the Vercel geo country; otherwise shows the chooser.
+- `src/app/api/leads/route.ts` — booking submit (integrations stubbed, see TODOs).
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## URLs
 
-## Learn More
+`/{cc}` country home · `/{cc}/{category}` · `/{cc}/{category}/{product}` · `/{cc}/motorized` · `/{cc}/gallery` · `/{cc}/about` · `/{cc}/book` · `/{cc}/{city}` · `/{cc}/{city}/contact` · `/{cc}/{city}/book` · `/locations`
 
-To learn more about Next.js, take a look at the following resources:
+Sample locations: `/us/austin`, `/uk/london`, `/in/hyderabad`.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Stubbed for now
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- Booking: Cal.com slots/booking, Resend emails, lead store/CRM, photo upload (only the count is sent).
+- Contact form submit, embedded map, sample-box request (passed to the booking form as context).
